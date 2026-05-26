@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MiraConnect — Integrated Civic & Public Health Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f0f4f9;
+  --surface: #ffffff;
+  --surface2: #e8eef7;
+  --border: #d0daea;
+  --primary: #1a4fa0;
+  --primary-light: #2563eb;
+  --primary-glow: rgba(37,99,235,0.18);
+  --accent: #10b981;
+  --accent2: #0ea5e9;
+  --danger: #ef4444;
+  --warn: #f59e0b;
+  --text: #0f172a;
+  --text2: #334155;
+  --text3: #64748b;
+  --mono: 'JetBrains Mono', monospace;
+  --nav-h: 68px;
+  --radius: 16px;
+  --shadow: 0 4px 24px rgba(26,79,160,0.10);
+  --shadow-lg: 0 12px 48px rgba(26,79,160,0.16);
+}
+.dark {
+  --bg: #07101f;
+  --surface: #0f1f38;
+  --surface2: #162947;
+  --border: #1e3a5f;
+  --primary: #3b82f6;
+  --primary-light: #60a5fa;
+  --primary-glow: rgba(96,165,250,0.18);
+  --accent: #34d399;
+  --accent2: #38bdf8;
+  --text: #f0f6ff;
+  --text2: #bfcfe8;
+  --text3: #7a9cc0;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,0.5);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);transition:background .3s,color .3s;overflow-x:hidden}
+
+/* ── NAV ──────────────────────────────────── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:rgba(255,255,255,0.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);transition:background .3s,border-color .3s}
+.dark nav{background:rgba(7,16,31,0.88)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 0 16px var(--primary-glow)}
+.nav-logo-text{font-family:'Sora',sans-serif;font-weight:700;font-size:1.25rem;color:var(--text);letter-spacing:-0.02em}
+.nav-logo-text span{color:var(--primary)}
+.nav-links{display:flex;align-items:center;gap:1.5rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--text3);font-size:.875rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--primary)}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:.55rem 1.2rem;border-radius:10px;font-size:.875rem;font-weight:600;cursor:pointer;transition:all .2s;border:none;text-decoration:none;white-space:nowrap}
+.btn-ghost{background:transparent;color:var(--text2);border:1.5px solid var(--border)}
+.btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:0 4px 14px var(--primary-glow)}
+.btn-primary:hover{background:var(--primary-light);transform:translateY(-1px);box-shadow:0 6px 20px var(--primary-glow)}
+.btn-accent{background:var(--accent);color:#fff;box-shadow:0 4px 14px rgba(16,185,129,.2)}
+.btn-accent:hover{transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--primary);border:2px solid var(--primary)}
+.btn-outline:hover{background:var(--primary);color:#fff}
+#toggleTheme{width:36px;height:36px;border-radius:10px;background:var(--surface2);border:1.5px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all .2s;color:var(--text)}
+#toggleTheme:hover{background:var(--primary);color:#fff}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px}
+.hamburger span{width:22px;height:2px;background:var(--text);border-radius:2px;transition:.3s}
+.mobile-menu{display:none;position:fixed;top:var(--nav-h);left:0;right:0;background:var(--surface);border-bottom:1px solid var(--border);padding:1.5rem 5vw;flex-direction:column;gap:1rem;z-index:99}
+.mobile-menu.open{display:flex}
+.mobile-menu a{color:var(--text2);text-decoration:none;font-weight:500;font-size:.95rem;padding:.5rem 0;border-bottom:1px solid var(--border)}
+
+/* ── HERO ────────────────────────────────── */
+#hero{min-height:100vh;padding-top:var(--nav-h);display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#e8f0fe 0%,#f0f9ff 40%,#ecfdf5 100%)}
+.dark #hero{background:linear-gradient(135deg,#07101f 0%,#0c1e38 50%,#071a2e 100%)}
+.hero-bg-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:48px 48px;opacity:.3;pointer-events:none}
+.hero-blob{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;opacity:.45}
+.hero-blob-1{width:520px;height:520px;background:radial-gradient(circle,#3b82f6,transparent 70%);top:-100px;right:-80px}
+.hero-blob-2{width:380px;height:380px;background:radial-gradient(circle,#10b981,transparent 70%);bottom:-60px;left:-60px}
+.dark .hero-blob{opacity:.2}
+.hero-inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:0 5vw;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:.35rem .9rem;background:var(--primary-glow);border:1px solid rgba(37,99,235,.3);border-radius:50px;font-size:.8rem;font-weight:600;color:var(--primary);margin-bottom:1.5rem}
+.hero-badge span{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+.hero-title{font-family:'Sora',sans-serif;font-size:clamp(2rem,4vw,3.4rem);font-weight:800;line-height:1.1;letter-spacing:-0.03em;margin-bottom:1.25rem}
+.hero-title .accent-blue{color:var(--primary)}
+.hero-title .accent-green{color:var(--accent)}
+.hero-sub{font-size:1.05rem;color:var(--text2);line-height:1.7;margin-bottom:2rem;max-width:520px}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:2.5rem}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.stat-chip{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:.9rem 1rem;text-align:center;box-shadow:var(--shadow)}
+.stat-chip .num{font-family:'Sora',sans-serif;font-size:1.4rem;font-weight:800;color:var(--primary)}
+.dark .stat-chip .num{color:var(--primary-light)}
+.stat-chip .lbl{font-size:.72rem;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+/* City SVG illustration */
+.hero-visual{position:relative}
+.city-card{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:2rem;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.city-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--primary),var(--accent))}
+.city-svg-wrap{width:100%;height:260px;position:relative}
+.city-svg-wrap svg{width:100%;height:100%}
+.floating-badge{position:absolute;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:.5rem .9rem;box-shadow:var(--shadow);font-size:.78rem;font-weight:600;display:flex;align-items:center;gap:6px;animation:float 3s ease-in-out infinite}
+.fb-1{top:20px;right:-10px;animation-delay:0s}
+.fb-2{bottom:50px;left:-10px;animation-delay:1.5s}
+.fb-3{top:50%;right:-15px;animation-delay:.8s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.dot-green{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0}
+.dot-blue{width:8px;height:8px;border-radius:50%;background:var(--primary);flex-shrink:0}
+.dot-warn{width:8px;height:8px;border-radius:50%;background:var(--warn);flex-shrink:0}
+
+/* ── SECTION SHARED ──────────────────────── */
+section{padding:5rem 5vw}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-tag{display:inline-block;padding:.3rem .85rem;background:var(--primary-glow);border:1px solid rgba(37,99,235,.3);border-radius:50px;font-size:.75rem;font-weight:700;color:var(--primary);letter-spacing:.08em;text-transform:uppercase;margin-bottom:1rem}
+.section-title{font-family:'Sora',sans-serif;font-size:clamp(1.6rem,3vw,2.5rem);font-weight:800;letter-spacing:-0.025em;line-height:1.15;margin-bottom:.75rem}
+.section-sub{color:var(--text3);font-size:.95rem;max-width:560px;line-height:1.7}
+.title-center{text-align:center}
+.title-center .section-sub{margin:0 auto}
+
+/* ── PROBLEM ─────────────────────────────── */
+#problem{background:var(--surface)}
+.problem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;margin-top:3rem}
+.problem-card{border-radius:var(--radius);padding:1.5rem;border:1px solid var(--border);position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.problem-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.problem-card.p1{background:linear-gradient(135deg,#fff1f2,#fff)}
+.problem-card.p2{background:linear-gradient(135deg,#fefce8,#fff)}
+.problem-card.p3{background:linear-gradient(135deg,#fff7ed,#fff)}
+.problem-card.p4{background:linear-gradient(135deg,#f0fdf4,#fff)}
+.dark .problem-card.p1,.dark .problem-card.p2,.dark .problem-card.p3,.dark .problem-card.p4{background:var(--surface2)}
+.problem-card .p-icon{font-size:2rem;margin-bottom:.75rem}
+.problem-card h3{font-family:'Sora',sans-serif;font-weight:700;font-size:1rem;margin-bottom:.5rem}
+.problem-card p{font-size:.875rem;color:var(--text3);line-height:1.6}
+.p-badge{position:absolute;top:1rem;right:1rem;padding:.2rem .6rem;border-radius:6px;font-size:.7rem;font-weight:700;background:var(--danger);color:#fff}
+
+/* ── ABOUT ───────────────────────────────── */
+#about{background:var(--bg)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-top:2.5rem}
+.about-text p{color:var(--text2);line-height:1.8;margin-bottom:1rem;font-size:.95rem}
+.about-pillars{display:flex;flex-direction:column;gap:.75rem;margin-top:1.5rem}
+.pillar{display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow)}
+.pillar-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.pi-blue{background:rgba(37,99,235,.12)}
+.pi-green{background:rgba(16,185,129,.12)}
+.pi-sky{background:rgba(14,165,233,.12)}
+.pillar-text h4{font-weight:600;font-size:.875rem;margin-bottom:.15rem}
+.pillar-text p{font-size:.78rem;color:var(--text3)}
+.about-visual{position:relative}
+.about-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg)}
+.about-card-header{padding:1.25rem 1.5rem;background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;font-family:'Sora',sans-serif;font-weight:700;font-size:.95rem;display:flex;align-items:center;gap:.5rem}
+.about-card-body{padding:1.5rem}
+.mini-stat-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.mini-stat{background:var(--surface2);border-radius:10px;padding:.8rem;text-align:center}
+.mini-stat .val{font-family:'Sora',sans-serif;font-size:1.5rem;font-weight:800;color:var(--primary)}
+.dark .mini-stat .val{color:var(--primary-light)}
+.mini-stat .key{font-size:.72rem;color:var(--text3);margin-top:2px}
+.progress-item{margin-bottom:1rem}
+.progress-label{display:flex;justify-content:space-between;font-size:.8rem;font-weight:600;margin-bottom:.4rem}
+.progress-bar{height:8px;background:var(--surface2);border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;border-radius:4px;transition:width 1s ease}
+.pf-blue{background:linear-gradient(90deg,var(--primary),var(--accent2))}
+.pf-green{background:linear-gradient(90deg,var(--accent),#6ee7b7)}
+.pf-sky{background:linear-gradient(90deg,var(--accent2),#7dd3fc)}
+
+/* ── FEATURES ────────────────────────────── */
+#features{background:var(--surface)}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-top:3rem}
+.feat-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem;transition:all .25s;cursor:default;position:relative;overflow:hidden}
+.feat-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--accent));transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.feat-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--primary)}
+.feat-card:hover::after{transform:scaleX(1)}
+.feat-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1rem}
+.fi-1{background:rgba(37,99,235,.12)}
+.fi-2{background:rgba(16,185,129,.12)}
+.fi-3{background:rgba(245,158,11,.12)}
+.fi-4{background:rgba(14,165,233,.12)}
+.fi-5{background:rgba(139,92,246,.12)}
+.fi-6{background:rgba(239,68,68,.12)}
+.fi-7{background:rgba(20,184,166,.12)}
+.fi-8{background:rgba(249,115,22,.12)}
+.feat-card h3{font-family:'Sora',sans-serif;font-weight:700;font-size:1rem;margin-bottom:.5rem}
+.feat-card p{font-size:.85rem;color:var(--text3);line-height:1.6}
+.feat-card .feat-tag{display:inline-block;margin-top:.75rem;padding:.2rem .6rem;background:var(--primary-glow);border-radius:6px;font-size:.7rem;font-weight:600;color:var(--primary)}
+
+/* ── COMPARISON ──────────────────────────── */
+#comparison{background:var(--bg)}
+.comp-table{margin-top:3rem;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow)}
+.comp-header{display:grid;grid-template-columns:2fr 1fr 1fr;background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;font-family:'Sora',sans-serif;font-weight:700;font-size:.875rem}
+.comp-header div{padding:1rem 1.25rem;text-align:center}
+.comp-header div:first-child{text-align:left}
+.comp-row{display:grid;grid-template-columns:2fr 1fr 1fr;border-top:1px solid var(--border);transition:background .2s}
+.comp-row:hover{background:var(--surface2)}
+.comp-row:nth-child(even){background:var(--surface)}
+.dark .comp-row:nth-child(even){background:var(--surface2)}
+.comp-row div{padding:.9rem 1.25rem;font-size:.875rem;display:flex;align-items:center;justify-content:center}
+.comp-row div:first-child{justify-content:flex-start;font-weight:500;color:var(--text2)}
+.comp-row .bad{color:var(--danger)}
+.comp-row .good{color:var(--accent)}
+.badge-bad{background:rgba(239,68,68,.1);color:var(--danger);padding:.2rem .7rem;border-radius:6px;font-size:.75rem;font-weight:600}
+.badge-good{background:rgba(16,185,129,.1);color:var(--accent);padding:.2rem .7rem;border-radius:6px;font-size:.75rem;font-weight:600}
+
+/* ── OBJECTIVES ──────────────────────────── */
+#objectives{background:var(--surface)}
+.objectives-timeline{margin-top:3rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem}
+.obj-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;position:relative;transition:all .25s}
+.obj-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.obj-num{font-family:'Sora',sans-serif;font-size:3rem;font-weight:900;color:var(--primary-glow);position:absolute;top:.5rem;right:1rem;line-height:1}
+.dark .obj-num{color:rgba(96,165,250,.15)}
+.obj-icon{font-size:1.5rem;margin-bottom:.75rem}
+.obj-card h3{font-family:'Sora',sans-serif;font-weight:700;font-size:.95rem;margin-bottom:.4rem;position:relative}
+.obj-card p{font-size:.82rem;color:var(--text3);line-height:1.6;position:relative}
+
+/* ── TECH STACK ──────────────────────────── */
+#techstack{background:var(--bg)}
+.tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-top:3rem}
+.tech-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;text-align:center;transition:all .25s}
+.tech-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--primary)}
+.tech-card .t-icon{font-size:2.5rem;margin-bottom:.75rem}
+.tech-card h3{font-family:'Sora',sans-serif;font-weight:700;font-size:.95rem;margin-bottom:.4rem}
+.tech-card p{font-size:.8rem;color:var(--text3);line-height:1.5}
+.tech-tags{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin-top.75rem}
+.tech-tag{padding:.18rem .55rem;background:var(--primary-glow);border:1px solid rgba(37,99,235,.2);border-radius:5px;font-size:.7rem;font-weight:600;color:var(--primary);font-family:var(--mono);margin-top:.4rem}
+
+/* ── DASHBOARD ───────────────────────────── */
+#dashboard{background:var(--surface)}
+.dash-preview{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg);margin-top:3rem}
+.dash-bar{background:var(--surface);border-bottom:1px solid var(--border);padding:.75rem 1.5rem;display:flex;align-items:center;justify-content:space-between}
+.dash-bar-left{display:flex;align-items:center;gap:8px}
+.dot-r{width:10px;height:10px;border-radius:50%;background:#ef4444}
+.dot-y{width:10px;height:10px;border-radius:50%;background:#f59e0b}
+.dot-g{width:10px;height:10px;border-radius:50%;background:#22c55e}
+.dash-bar span{font-family:var(--mono);font-size:.78rem;color:var(--text3)}
+.dash-inner{padding:1.5rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;position:relative;overflow:hidden}
+.kpi::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%}
+.kpi.k1::before{background:var(--primary)}
+.kpi.k2::before{background:var(--accent)}
+.kpi.k3::before{background:var(--warn)}
+.kpi.k4::before{background:var(--danger)}
+.kpi.k5::before{background:var(--accent2)}
+.kpi-label{font-size:.72rem;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.4rem}
+.kpi-val{font-family:'Sora',sans-serif;font-size:1.8rem;font-weight:800;line-height:1}
+.kpi.k1 .kpi-val{color:var(--primary)}
+.kpi.k2 .kpi-val{color:var(--accent)}
+.kpi.k3 .kpi-val{color:var(--warn)}
+.kpi.k4 .kpi-val{color:var(--danger)}
+.kpi.k5 .kpi-val{color:var(--accent2)}
+.kpi-sub{font-size:.72rem;color:var(--text3);margin-top:.25rem}
+.kpi-trend{position:absolute;top:.9rem;right:.9rem;font-size:.72rem;font-weight:700}
+.up{color:var(--accent)}
+.down{color:var(--danger)}
+.dash-charts{display:grid;grid-template-columns:2fr 1fr;gap:1rem;padding:0 1.5rem 1.5rem}
+.chart-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem}
+.chart-title{font-family:'Sora',sans-serif;font-size:.85rem;font-weight:700;margin-bottom:1rem;color:var(--text2)}
+.bar-chart{display:flex;align-items:flex-end;gap:.5rem;height:120px}
+.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:.25rem}
+.bar{width:100%;border-radius:6px 6px 0 0;transition:height .5s ease;cursor:pointer;position:relative}
+.bar:hover::after{content:attr(data-val);position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:.7rem;font-weight:700;color:var(--text);background:var(--surface);border:1px solid var(--border);padding:.1rem .4rem;border-radius:4px;white-space:nowrap}
+.bar-lbl{font-size:.65rem;color:var(--text3);text-align:center}
+.donut-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;height:120px}
+.donut-wrap svg{width:110px;height:110px}
+.donut-legend{margin-top:.75rem;display:flex;flex-direction:column;gap:.3rem;width:100%}
+.dl-item{display:flex;align-items:center;gap:.5rem;font-size:.72rem;color:var(--text3)}
+.dl-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+
+/* ── COMPLAINT FORM ──────────────────────── */
+#complaintform{background:var(--bg)}
+.form-layout{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;margin-top:2.5rem}
+.form-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.form-card-header{background:linear-gradient(135deg,var(--primary),var(--primary-light));padding:1.5rem 2rem;color:#fff}
+.form-card-header h3{font-family:'Sora',sans-serif;font-weight:700;font-size:1.1rem}
+.form-card-header p{font-size:.82rem;opacity:.85;margin-top:.25rem}
+.form-body{padding:1.75rem 2rem}
+.form-group{margin-bottom:1.25rem}
+.form-group label{display:block;font-size:.82rem;font-weight:600;color:var(--text2);margin-bottom:.4rem}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:.7rem 1rem;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;font-size:.875rem;color:var(--text);font-family:inherit;transition:border-color .2s,box-shadow .2s;outline:none;-webkit-appearance:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-glow)}
+.form-group textarea{resize:vertical;min-height:90px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.submit-btn{width:100%;padding:.85rem;background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;border:none;border-radius:10px;font-size:.95rem;font-weight:700;cursor:pointer;transition:all .2s;font-family:'Sora',sans-serif;margin-top:.5rem}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px var(--primary-glow)}
+/* Tracker */
+.tracker-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.tracker-header{background:linear-gradient(135deg,var(--accent),#059669);padding:1.5rem 2rem;color:#fff}
+.tracker-header h3{font-family:'Sora',sans-serif;font-weight:700;font-size:1.1rem}
+.tracker-body{padding:1.75rem 2rem}
+.search-input-wrap{position:relative;margin-bottom:1.5rem}
+.search-input-wrap input{width:100%;padding:.75rem 1rem .75rem 2.75rem;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;font-size:.875rem;color:var(--text);outline:none;font-family:inherit;transition:border-color .2s,box-shadow .2s}
+.search-input-wrap input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(16,185,129,.15)}
+.search-icon{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);color:var(--text3);font-size:.9rem}
+.track-btn{width:100%;padding:.75rem;background:linear-gradient(135deg,var(--accent),#059669);color:#fff;border:none;border-radius:10px;font-size:.875rem;font-weight:700;cursor:pointer;font-family:'Sora',sans-serif;transition:all .2s}
+.track-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(16,185,129,.3)}
+.tracker-result{margin-top:1.5rem;display:none}
+.tracker-result.show{display:block}
+.complaint-detail{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:1.25rem}
+.cd-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem;font-size:.82rem}
+.cd-row span:first-child{color:var(--text3);font-weight:500}
+.cd-row span:last-child{font-weight:600}
+.status-steps{margin-top:1.25rem;display:flex;flex-direction:column;gap:.5rem}
+.step{display:flex;align-items:center;gap.75rem;gap:.75rem;font-size:.8rem}
+.step-dot{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.65rem;flex-shrink:0;font-weight:700}
+.step-dot.done{background:var(--accent);color:#fff}
+.step-dot.active{background:var(--primary);color:#fff;box-shadow:0 0 0 4px var(--primary-glow)}
+.step-dot.pending{background:var(--surface2);color:var(--text3);border:2px dashed var(--border)}
+.step-info h4{font-weight:600;color:var(--text2)}
+.step-info p{color:var(--text3);font-size:.72rem}
+
+/* ── SUBJECTS ────────────────────────────── */
+#subjects{background:var(--surface)}
+.subjects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-top:3rem}
+.subj-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;transition:all .25s;position:relative;overflow:hidden}
+.subj-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px}
+.sc-1::before{background:linear-gradient(90deg,#6366f1,#8b5cf6)}
+.sc-2::before{background:linear-gradient(90deg,#f59e0b,#f97316)}
+.sc-3::before{background:linear-gradient(90deg,#10b981,#14b8a6)}
+.sc-4::before{background:linear-gradient(90deg,#3b82f6,#06b6d4)}
+.sc-5::before{background:linear-gradient(90deg,#ec4899,#f43f5e)}
+.subj-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.subj-icon{font-size:2rem;margin-bottom:.75rem}
+.subj-card h3{font-family:'Sora',sans-serif;font-weight:700;font-size:.95rem;margin-bottom:.3rem}
+.subj-card .subj-full{font-size:.78rem;color:var(--text3);font-weight:500;margin-bottom:.5rem}
+.subj-card p{font-size:.8rem;color:var(--text3);line-height:1.5}
+
+/* ── CONCLUSION ──────────────────────────── */
+#conclusion{background:linear-gradient(135deg,var(--primary) 0%,#1e40af 50%,#1a4fa0 100%);color:#fff;text-align:center;padding:6rem 5vw;position:relative;overflow:hidden}
+#conclusion::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:30px 30px}
+.conclusion-inner{max-width:700px;margin:0 auto;position:relative}
+.conclusion-inner .section-tag{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3);color:#fff}
+.conclusion-inner .section-title{color:#fff;font-size:clamp(1.8rem,3.5vw,2.8rem)}
+.conclusion-inner p{color:rgba(255,255,255,.8);font-size:1rem;line-height:1.8;margin:1.25rem 0 2rem}
+.conclusion-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-white{background:#fff;color:var(--primary);font-weight:700}
+.btn-white:hover{background:#e8f0fe;transform:translateY(-2px)}
+.btn-ghost-white{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}
+.btn-ghost-white:hover{background:rgba(255,255,255,.1);border-color:#fff}
+
+/* ── TEAM ────────────────────────────────── */
+#team{background:var(--bg)}
+.team-card{max-width:480px;margin:2.5rem auto 0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg);text-align:center}
+.team-card-top{background:linear-gradient(135deg,var(--primary),var(--accent));padding:2.5rem 2rem;color:#fff;position:relative}
+.avatar{width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,.25);border:3px solid rgba(255,255,255,.6);margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-size:2rem}
+.team-name{font-family:'Sora',sans-serif;font-size:1.4rem;font-weight:800}
+.team-role{font-size:.85rem;opacity:.85;margin-top:.25rem}
+.team-card-body{padding:2rem}
+.team-info-row{display:flex;align-items:center;gap.75rem;gap:.75rem;justify-content:center;margin-bottom.75rem;margin-bottom:.6rem;font-size:.9rem}
+.tir-label{color:var(--text3);font-size:.82rem;min-width:120px;text-align:right;font-weight:500}
+.tir-val{font-weight:600;color:var(--text)}
+.team-divider{height:1px;background:var(--border);margin:1.25rem 0}
+.dept-badge{display:inline-flex;align-items:center;gap.5rem;gap:.5rem;padding:.6rem 1.25rem;background:var(--primary-glow);border:1px solid rgba(37,99,235,.3);border-radius:10px;font-weight:700;color:var(--primary);font-size:.9rem}
+
+/* ── FOOTER ──────────────────────────────── */
+footer{background:var(--surface);border-top:1px solid var(--border);padding:3rem 5vw 2rem}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem}
+.footer-brand .nav-logo{margin-bottom:1rem}
+.footer-brand p{font-size:.85rem;color:var(--text3);line-height:1.7;max-width:280px}
+.footer-col h4{font-family:'Sora',sans-serif;font-weight:700;font-size:.9rem;margin-bottom:1rem;color:var(--text)}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.footer-col ul li a{color:var(--text3);text-decoration:none;font-size:.85rem;transition:color .2s}
+.footer-col ul li a:hover{color:var(--primary)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:gap}
+.footer-bottom p{font-size:.8rem;color:var(--text3)}
+.footer-tags{display:flex;gap:.5rem;flex-wrap:wrap}
+.footer-tag{padding:.2rem .7rem;background:var(--surface2);border:1px solid var(--border);border-radius:6px;font-size:.72rem;color:var(--text3);font-weight:500}
+
+/* ── SCROLL ANIM ─────────────────────────── */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+.reveal-delay-5{transition-delay:.5s}
+
+/* ── RESPONSIVE ──────────────────────────── */
+@media(max-width:900px){
+  .hero-inner,.about-grid,.form-layout{grid-template-columns:1fr}
+  .hero-visual{display:none}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .dash-charts{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .footer-grid{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .comp-header,.comp-row{grid-template-columns:1.5fr 1fr 1fr}
+  .form-row{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:1rem;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-icon">🏛️</div>
+    <span class="nav-logo-text">Mira<span>Connect</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#dashboard">Dashboard</a></li>
+    <li><a href="#complaintform">Report</a></li>
+    <li><a href="#team">Team</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button id="toggleTheme" title="Toggle dark/light mode">🌙</button>
+    <a href="#complaintform" class="btn btn-primary">File Complaint</a>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#problem">Problem Statement</a>
+  <a href="#features">Key Features</a>
+  <a href="#comparison">Comparison</a>
+  <a href="#dashboard">Dashboard</a>
+  <a href="#complaintform">Report Complaint</a>
+  <a href="#subjects">Subjects</a>
+  <a href="#team">Team</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge"><span></span>Academic Project 2025–26 · SLRTCE</div>
+      <h1 class="hero-title">Integrated Digital<br><span class="accent-blue">Civic & Public Health</span><br><span class="accent-green">Grievance Platform</span></h1>
+      <p class="hero-sub">Empowering Mira-Bhayandar through smart governance, real-time grievance resolution, and proactive public health monitoring for every citizen.</p>
+      <div class="hero-buttons">
+        <a href="#complaintform" class="btn btn-primary">📋 Report Complaint</a>
+        <a href="#complaintform" class="btn btn-accent">🔍 Track Status</a>
+        <a href="#about" class="btn btn-outline">Learn More</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-chip"><div class="num">12K+</div><div class="lbl">Citizens Registered</div></div>
+        <div class="stat-chip"><div class="num">94%</div><div class="lbl">Resolution Rate</div></div>
+        <div class="stat-chip"><div class="num">48h</div><div class="lbl">Avg. Response</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="city-card">
+        <div class="city-svg-wrap">
+          <svg viewBox="0 0 480 260" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#dbeafe"/>
+                <stop offset="100%" style="stop-color:#bfdbfe"/>
+              </linearGradient>
+              <linearGradient id="build1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#1e40af"/>
+                <stop offset="100%" style="stop-color:#2563eb"/>
+              </linearGradient>
+              <linearGradient id="build2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#1d4ed8"/>
+                <stop offset="100%" style="stop-color:#3b82f6"/>
+              </linearGradient>
+              <linearGradient id="greenG" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#059669"/>
+                <stop offset="100%" style="stop-color:#10b981"/>
+              </linearGradient>
+            </defs>
+            <!-- Sky -->
+            <rect width="480" height="260" fill="url(#sky)" rx="12"/>
+            <!-- Clouds -->
+            <ellipse cx="80" cy="45" rx="35" ry="16" fill="white" opacity=".8"/>
+            <ellipse cx="105" cy="38" rx="28" ry="14" fill="white" opacity=".8"/>
+            <ellipse cx="340" cy="52" rx="28" ry="12" fill="white" opacity=".7"/>
+            <ellipse cx="360" cy="45" rx="22" ry="11" fill="white" opacity=".7"/>
+            <!-- Road/Ground -->
+            <rect x="0" y="200" width="480" height="60" fill="#64748b" rx="0"/>
+            <rect x="0" y="198" width="480" height="8" fill="#475569"/>
+            <rect x="60" y="206" width="50" height="4" fill="#94a3b8" rx="2"/>
+            <rect x="200" y="206" width="50" height="4" fill="#94a3b8" rx="2"/>
+            <rect x="340" y="206" width="50" height="4" fill="#94a3b8" rx="2"/>
+            <!-- Building 1 - tall left -->
+            <rect x="30" y="80" width="60" height="120" fill="url(#build1)" rx="4"/>
+            <rect x="35" y="70" width="50" height="14" fill="#1e3a8a" rx="3"/>
+            <!-- windows b1 -->
+            <rect x="38" y="90" width="12" height="10" fill="#bfdbfe" rx="1" opacity=".8"/>
+            <rect x="55" y="90" width="12" height="10" fill="#bfdbfe" rx="1" opacity=".8"/>
+            <rect x="72" y="90" width="12" height="10" fill="#93c5fd" rx="1" opacity=".6"/>
+            <rect x="38" y="108" width="12" height="10" fill="#93c5fd" rx="1" opacity=".6"/>
+            <rect x="55" y="108" width="12" height="10" fill="#bfdbfe" rx="1" opacity=".8"/>
+            <rect x="72" y="108" width="12" height="10" fill="#bfdbfe" rx="1" opacity=".8"/>
+            <rect x="38" y="126" width="12" height="10" fill="#bfdbfe" rx="1" opacity=".8"/>
+            <rect x="55" y="126" width="12" height="10" fill="#93c5fd" rx="1" opacity=".6"/>
+            <rect x="72" y="126" width="12" height="10" fill="#bfdbfe" rx="1" opacity=".8"/>
+            <rect x="38" y="144" width="12" height="10" fill="#93c5fd" rx="1" opacity=".6"/>
+            <rect x="55" y="144" width="12" height="10" fill="#bfdbfe" rx="1" opacity=".8"/>
+            <rect x="72" y="144" width="12" height="10" fill="#bfdbfe" rx="1" opacity=".8"/>
+            <!-- Antenna -->
+            <line x1="60" y1="70" x2="60" y2="50" stroke="#1e3a8a" stroke-width="2"/>
+            <circle cx="60" cy="48" r="4" fill="#ef4444"/>
+            <!-- Building 2 - center main -->
+            <rect x="170" y="60" width="90" height="140" fill="url(#build2)" rx="4"/>
+            <rect x="175" y="50" width="80" height="15" fill="#1d4ed8" rx="3"/>
+            <!-- Logo sign -->
+            <rect x="188" y="66" width="54" height="18" fill="#1e40af" rx="3"/>
+            <text x="215" y="79" text-anchor="middle" font-size="7" font-family="Sora,sans-serif" font-weight="700" fill="white">CIVIC HUB</text>
+            <!-- windows b2 -->
+            <rect x="180" y="92" width="14" height="11" fill="#bfdbfe" rx="1" opacity=".8"/>
+            <rect x="200" y="92" width="14" height="11" fill="#dbeafe" rx="1"/>
+            <rect x="220" y="92" width="14" height="11" fill="#bfdbfe" rx="1" opacity=".8"/>
+            <rect x="240" y="92" width="14" height="11" fill="#93c5fd" rx="1" opacity=".6"/>
+            <rect x="180" y="110" width="14" height="11" fill="#93c5fd" rx="1" opacity=".6"/>
+            <rect x="200" y="110" width="14" height="11" fill="#bfdbfe" rx="1" opacity=".8"/>
+            <rect x="220" y="110" width="14" height="11" fill="#93c5fd" rx="1" opacity=".6"/>
+            <rect x="240" y="110" width="14" height="11" fill="#bfdbfe" rx="1" opacity=".8"/>
+            <rect x="180" y="128" width="14" height="11" fill="#bfdbfe" rx="1" opacity=".8"/>
+            <rect x="200" y="128" width="14" height="11" fill="#dbeafe" rx="1"/>
+            <rect x="220" y="128" width="14" height="11" fill="#bfdbfe" rx="1" opacity=".8"/>
+            <rect x="240" y="128" width="14" height="11" fill="#93c5fd" rx="1" opacity=".6"/>
+            <rect x="180" y="146" width="14" height="11" fill="#93c5fd" rx="1" opacity=".6"/>
+            <rect x="200" y="146" width="14" height="11" fill="#bfdbfe" rx="1" opacity=".8"/>
+            <rect x="220" y="146" width="14" height="11" fill="#dbeafe" rx="1"/>
+            <rect x="240" y="146" width="14" height="11" fill="#bfdbfe" rx="1" opacity=".8"/>
+            <rect x="195" y="170" width="40" height="30" fill="#1e3a8a" rx="2"/>
+            <!-- Building 3 - right -->
+            <rect x="330" y="100" width="75" height="100" fill="#1a56b0" rx="4"/>
+            <rect x="334" y="92" width="67" height="12" fill="#1d4ed8" rx="3"/>
+            <rect x="342" y="108" width="12" height="10" fill="#bfdbfe" rx="1" opacity=".8"/>
+            <rect x="360" y="108" width="12" height="10" fill="#93c5fd" rx="1" opacity=".6"/>
+            <rect x="378" y="108" width="12" height="10" fill="#bfdbfe" rx="1" opacity=".8"/>
+            <rect x="342" y="126" width="12" height="10" fill="#93c5fd" rx="1" opacity=".6"/>
+            <rect x="360" y="126" width="12" height="10" fill="#bfdbfe" rx="1" opacity=".8"/>
+            <rect x="378" y="126" width="12" height="10" fill="#bfdbfe" rx="1" opacity=".8"/>
+            <rect x="342" y="144" width="12" height="10" fill="#bfdbfe" rx="1" opacity=".8"/>
+            <rect x="360" y="144" width="12" height="10" fill="#93c5fd" rx="1" opacity=".6"/>
+            <rect x="378" y="144" width="12" height="10" fill="#bfdbfe" rx="1" opacity=".8"/>
+            <rect x="352" y="168" width="30" height="32" fill="#1e3a8a" rx="2"/>
+            <!-- Building 4 - small left -->
+            <rect x="110" y="130" width="50" height="70" fill="#2563eb" rx="3"/>
+            <rect x="116" y="138" width="10" height="8" fill="#bfdbfe" rx="1" opacity=".8"/>
+            <rect x="130" y="138" width="10" height="8" fill="#93c5fd" rx="1" opacity=".6"/>
+            <rect x="144" y="138" width="10" height="8" fill="#bfdbfe" rx="1" opacity=".8"/>
+            <rect x="116" y="152" width="10" height="8" fill="#93c5fd" rx="1" opacity=".6"/>
+            <rect x="130" y="152" width="10" height="8" fill="#bfdbfe" rx="1" opacity=".8"/>
+            <rect x="144" y="152" width="10" height="8" fill="#bfdbfe" rx="1" opacity=".8"/>
+            <rect x="126" y="170" width="20" height="30" fill="#1d4ed8" rx="2"/>
+            <!-- Trees -->
+            <circle cx="155" cy="192" r="14" fill="url(#greenG)"/>
+            <rect x="153" y="196" width="4" height="8" fill="#78350f"/>
+            <circle cx="415" cy="192" r="12" fill="#059669"/>
+            <rect x="413" y="196" width="4" height="8" fill="#78350f"/>
+            <circle cx="440" cy="195" r="10" fill="#10b981"/>
+            <rect x="438" y="198" width="4" height="7" fill="#78350f"/>
+            <!-- Signal wifi top right -->
+            <text x="430" y="35" font-size="18" opacity=".5">📡</text>
+            <!-- Sun -->
+            <circle cx="420" cy="40" r="22" fill="#fbbf24" opacity=".35"/>
+            <circle cx="420" cy="40" r="14" fill="#fbbf24" opacity=".6"/>
+          </svg>
+        </div>
+        <div class="floating-badge fb-1"><div class="dot-green"></div>12 Active Alerts</div>
+        <div class="floating-badge fb-2"><div class="dot-blue"></div>Dashboard Live</div>
+        <div class="floating-badge fb-3"><div class="dot-warn"></div>3 Pending</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM STATEMENT -->
+<section id="problem">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Problem Statement</div>
+      <h2 class="section-title">Why Existing Systems <span style="color:var(--danger)">Fail</span> Citizens</h2>
+      <p class="section-sub">Current grievance systems in Mira-Bhayandar suffer from critical inefficiencies that leave citizens frustrated and issues unresolved.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card p1 reveal reveal-delay-1">
+        <div class="p-badge">Critical</div>
+        <div class="p-icon">📄</div>
+        <h3>Manual & Paper-Based</h3>
+        <p>Citizens must physically visit offices, fill paper forms, and wait in long queues with no digital record of their complaint.</p>
+      </div>
+      <div class="problem-card p2 reveal reveal-delay-2">
+        <div class="p-badge">Critical</div>
+        <div class="p-icon">🐢</div>
+        <h3>Slow Response Times</h3>
+        <p>Average resolution time exceeds 30–60 days due to manual routing, lost files, and disconnected departments.</p>
+      </div>
+      <div class="problem-card p3 reveal reveal-delay-3">
+        <div class="p-badge">High</div>
+        <div class="p-icon">🔍</div>
+        <h3>Zero Transparency</h3>
+        <p>Citizens have no way to track complaint status. No notifications, no updates — complaints disappear into a black hole.</p>
+      </div>
+      <div class="problem-card p4 reveal reveal-delay-4">
+        <div class="p-badge">High</div>
+        <div class="p-icon">🔗</div>
+        <h3>Disconnected Departments</h3>
+        <p>Health, infrastructure, and sanitation departments operate in silos with no unified data sharing or analytics.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <div class="section-tag">About the Project</div>
+        <h2 class="section-title">Bridging Citizens &<br>Municipal Authorities</h2>
+        <p>MiraConnect is a unified digital platform that transforms how citizens of Mira-Bhayandar interact with their municipal corporation. It combines modern web technology, real-time tracking, and data analytics to make governance transparent and accountable.</p>
+        <p>The platform enables digital complaint registration, automated routing to the correct department, real-time status updates via SMS/Email, and a powerful municipal analytics dashboard — all in one integrated system.</p>
+        <div class="about-pillars">
+          <div class="pillar">
+            <div class="pillar-icon pi-blue">📋</div>
+            <div class="pillar-text"><h4>Digital Complaint Registration</h4><p>Multi-channel submission: web, mobile, kiosk</p></div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon pi-green">⚡</div>
+            <div class="pillar-text"><h4>Automated Workflow Routing</h4><p>AI-assisted routing to the right department</p></div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon pi-sky">📊</div>
+            <div class="pillar-text"><h4>Analytics-Driven Governance</h4><p>Data dashboards for proactive decision making</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual reveal reveal-delay-2">
+        <div class="about-card">
+          <div class="about-card-header">🏛️ Platform Overview — Live Stats</div>
+          <div class="about-card-body">
+            <div class="mini-stat-row">
+              <div class="mini-stat"><div class="val">4,821</div><div class="key">Complaints Filed</div></div>
+              <div class="mini-stat"><div class="val">4,531</div><div class="key">Resolved</div></div>
+              <div class="mini-stat"><div class="val">142</div><div class="key">In Progress</div></div>
+              <div class="mini-stat"><div class="val">98</div><div class="key">Health Alerts</div></div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-label"><span>Complaint Resolution</span><span style="color:var(--accent)">94%</span></div>
+              <div class="progress-bar"><div class="progress-fill pf-green" style="width:94%"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-label"><span>Citizen Satisfaction</span><span style="color:var(--primary)">87%</span></div>
+              <div class="progress-bar"><div class="progress-fill pf-blue" style="width:87%"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-label"><span>Digital Adoption</span><span style="color:var(--accent2)">72%</span></div>
+              <div class="progress-bar"><div class="progress-fill pf-sky" style="width:72%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-inner">
+    <div class="reveal title-center">
+      <div class="section-tag">Key Features</div>
+      <h2 class="section-title">Everything Citizens & Officials Need</h2>
+      <p class="section-sub">Eight powerful modules designed for inclusive, transparent, and efficient civic engagement in Mira-Bhayandar.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card reveal reveal-delay-1">
+        <div class="feat-icon fi-1">📋</div>
+        <h3>Citizen Complaint Portal</h3>
+        <p>Easy-to-use multi-step form with photo upload, GPS location tagging, and category selection for all civic issues.</p>
+        <span class="feat-tag">Core Module</span>
+      </div>
+      <div class="feat-card reveal reveal-delay-2">
+        <div class="feat-icon fi-2">📍</div>
+        <h3>Real-Time Tracking</h3>
+        <p>Live complaint status timeline with step-by-step progress indicators from submission to resolution.</p>
+        <span class="feat-tag">Core Module</span>
+      </div>
+      <div class="feat-card reveal reveal-delay-3">
+        <div class="feat-icon fi-3">🔔</div>
+        <h3>SMS/Email Notifications</h3>
+        <p>Automated alerts at every stage of complaint lifecycle — filed, assigned, in progress, and resolved.</p>
+        <span class="feat-tag">Communication</span>
+      </div>
+      <div class="feat-card reveal reveal-delay-4">
+        <div class="feat-icon fi-4">🔀</div>
+        <h3>Automated Routing</h3>
+        <p>Smart workflow engine routes complaints to correct department based on category, location, and priority level.</p>
+        <span class="feat-tag">Automation</span>
+      </div>
+      <div class="feat-card reveal reveal-delay-1">
+        <div class="feat-icon fi-5">🖥️</div>
+        <h3>Municipal Dashboard</h3>
+        <p>Secure admin portal for officers to view, assign, update, and close complaints with full audit trails.</p>
+        <span class="feat-tag">Admin Module</span>
+      </div>
+      <div class="feat-card reveal reveal-delay-2">
+        <div class="feat-icon fi-6">📈</div>
+        <h3>Data Analytics</h3>
+        <p>Visual reports, heatmaps, and trend analysis to identify problem zones and allocate resources efficiently.</p>
+        <span class="feat-tag">Analytics</span>
+      </div>
+      <div class="feat-card reveal reveal-delay-3">
+        <div class="feat-icon fi-7">🏥</div>
+        <h3>Public Health Monitoring</h3>
+        <p>Dedicated health complaint module with disease outbreak alerts, sanitation tracking, and health dashboards.</p>
+        <span class="feat-tag">Health Module</span>
+      </div>
+      <div class="feat-card reveal reveal-delay-4">
+        <div class="feat-icon fi-8">🌐</div>
+        <h3>Multilingual Support</h3>
+        <p>Interface available in English, Hindi, and Marathi to ensure all citizens can access the platform comfortably.</p>
+        <span class="feat-tag">Accessibility</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section id="comparison">
+  <div class="section-inner">
+    <div class="reveal title-center">
+      <div class="section-tag">System Comparison</div>
+      <h2 class="section-title">Existing vs Proposed Solution</h2>
+      <p class="section-sub">See how MiraConnect transforms every aspect of civic grievance handling.</p>
+    </div>
+    <div class="comp-table reveal">
+      <div class="comp-header">
+        <div>Feature / Aspect</div>
+        <div>❌ Existing System</div>
+        <div>✅ MiraConnect</div>
+      </div>
+      <div class="comp-row">
+        <div>Complaint Filing</div>
+        <div><span class="badge-bad">Manual / Offline</span></div>
+        <div><span class="badge-good">Digital / 24×7</span></div>
+      </div>
+      <div class="comp-row">
+        <div>Status Tracking</div>
+        <div><span class="badge-bad">Not Available</span></div>
+        <div><span class="badge-good">Real-Time Updates</span></div>
+      </div>
+      <div class="comp-row">
+        <div>Citizen Notification</div>
+        <div><span class="badge-bad">None</span></div>
+        <div><span class="badge-good">SMS + Email Alerts</span></div>
+      </div>
+      <div class="comp-row">
+        <div>Department Routing</div>
+        <div><span class="badge-bad">Manual Transfer</span></div>
+        <div><span class="badge-good">Auto-Routing Engine</span></div>
+      </div>
+      <div class="comp-row">
+        <div>Response Time</div>
+        <div><span class="badge-bad">30–60 Days</span></div>
+        <div><span class="badge-good">24–48 Hours</span></div>
+      </div>
+      <div class="comp-row">
+        <div>Data & Analytics</div>
+        <div><span class="badge-bad">No Insights</span></div>
+        <div><span class="badge-good">Full Analytics Dashboard</span></div>
+      </div>
+      <div class="comp-row">
+        <div>Transparency</div>
+        <div><span class="badge-bad">Opaque Process</span></div>
+        <div><span class="badge-good">Full Audit Trail</span></div>
+      </div>
+      <div class="comp-row">
+        <div>Health Monitoring</div>
+        <div><span class="badge-bad">Disconnected</span></div>
+        <div><span class="badge-good">Integrated Module</span></div>
+      </div>
+      <div class="comp-row">
+        <div>Accessibility</div>
+        <div><span class="badge-bad">Office Hours Only</span></div>
+        <div><span class="badge-good">Web + Mobile + Kiosk</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OBJECTIVES -->
+<section id="objectives">
+  <div class="section-inner">
+    <div class="reveal title-center">
+      <div class="section-tag">Objectives</div>
+      <h2 class="section-title">Five Core Goals of MiraConnect</h2>
+    </div>
+    <div class="objectives-timeline">
+      <div class="obj-card reveal reveal-delay-1">
+        <div class="obj-num">01</div>
+        <div class="obj-icon">🖥️</div>
+        <h3>Digitize Grievance Process</h3>
+        <p>Replace paper-based workflows with a fully digital, end-to-end electronic complaint management system.</p>
+      </div>
+      <div class="obj-card reveal reveal-delay-2">
+        <div class="obj-num">02</div>
+        <div class="obj-icon">🤝</div>
+        <h3>Improve Citizen Participation</h3>
+        <p>Lower barriers to reporting issues through multi-language, multi-device, and mobile-first interfaces.</p>
+      </div>
+      <div class="obj-card reveal reveal-delay-3">
+        <div class="obj-num">03</div>
+        <div class="obj-icon">🔎</div>
+        <h3>Ensure Transparency</h3>
+        <p>Every complaint is tracked, time-stamped, and publicly auditable — no more lost files or ignored reports.</p>
+      </div>
+      <div class="obj-card reveal reveal-delay-4">
+        <div class="obj-num">04</div>
+        <div class="obj-icon">⚡</div>
+        <h3>Reduce Resolution Time</h3>
+        <p>Automated routing and escalation rules target a resolution time of under 48 hours for standard complaints.</p>
+      </div>
+      <div class="obj-card reveal reveal-delay-5">
+        <div class="obj-num">05</div>
+        <div class="obj-icon">📊</div>
+        <h3>Enable Data-Driven Decisions</h3>
+        <p>Aggregate complaint data to identify infrastructure hotspots, health risks, and resource allocation needs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section id="techstack">
+  <div class="section-inner">
+    <div class="reveal title-center">
+      <div class="section-tag">Technical Requirements</div>
+      <h2 class="section-title">Technology Stack</h2>
+      <p class="section-sub">Built on modern, scalable, and battle-tested technologies for reliability and performance.</p>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-card reveal reveal-delay-1">
+        <div class="t-icon">⚛️</div>
+        <h3>Frontend</h3>
+        <p>Modern reactive UI with component architecture and responsive design.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">React</span><span class="tech-tag">HTML5</span><span class="tech-tag">CSS3</span><span class="tech-tag">JavaScript</span>
+        </div>
+      </div>
+      <div class="tech-card reveal reveal-delay-2">
+        <div class="t-icon">🖥️</div>
+        <h3>Backend</h3>
+        <p>RESTful API server with authentication middleware and business logic layer.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">Node.js</span><span class="tech-tag">Python Flask</span><span class="tech-tag">REST API</span>
+        </div>
+      </div>
+      <div class="tech-card reveal reveal-delay-3">
+        <div class="t-icon">🗄️</div>
+        <h3>Database</h3>
+        <p>Flexible multi-model storage for structured and unstructured complaint data.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">MongoDB</span><span class="tech-tag">MySQL</span><span class="tech-tag">Redis</span>
+        </div>
+      </div>
+      <div class="tech-card reveal reveal-delay-4">
+        <div class="t-icon">☁️</div>
+        <h3>Cloud Infrastructure</h3>
+        <p>Scalable cloud deployment with auto-scaling and high availability SLA.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">AWS</span><span class="tech-tag">Azure</span><span class="tech-tag">Docker</span>
+        </div>
+      </div>
+      <div class="tech-card reveal reveal-delay-5">
+        <div class="t-icon">🔐</div>
+        <h3>Security</h3>
+        <p>End-to-end encryption, role-based access control, and OAuth2 authentication.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">JWT Auth</span><span class="tech-tag">HTTPS/TLS</span><span class="tech-tag">RBAC</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD PREVIEW -->
+<section id="dashboard">
+  <div class="section-inner">
+    <div class="reveal title-center">
+      <div class="section-tag">Dashboard Preview</div>
+      <h2 class="section-title">Municipal Admin Dashboard</h2>
+      <p class="section-sub">A comprehensive analytics interface for municipal officers to monitor, act, and report on all civic activities.</p>
+    </div>
+    <div class="dash-preview reveal">
+      <div class="dash-bar">
+        <div class="dash-bar-left">
+          <div class="dot-r"></div><div class="dot-y"></div><div class="dot-g"></div>
+          <span style="margin-left:8px">MiraConnect Admin — Live Dashboard</span>
+        </div>
+        <span>🟢 System Operational &nbsp;|&nbsp; Last sync: Just now</span>
+      </div>
+      <div class="dash-inner">
+        <div class="kpi k1">
+          <div class="kpi-label">Total Complaints</div>
+          <div class="kpi-val">4,821</div>
+          <div class="kpi-sub">All time</div>
+          <div class="kpi-trend up">↑ 12%</div>
+        </div>
+        <div class="kpi k2">
+          <div class="kpi-label">Resolved Issues</div>
+          <div class="kpi-val">4,531</div>
+          <div class="kpi-sub">94% rate</div>
+          <div class="kpi-trend up">↑ 8%</div>
+        </div>
+        <div class="kpi k3">
+          <div class="kpi-label">Pending Cases</div>
+          <div class="kpi-val">142</div>
+          <div class="kpi-sub">Active</div>
+          <div class="kpi-trend down">↓ 3%</div>
+        </div>
+        <div class="kpi k4">
+          <div class="kpi-label">Health Alerts</div>
+          <div class="kpi-val">18</div>
+          <div class="kpi-sub">This week</div>
+          <div class="kpi-trend up">↑ 5%</div>
+        </div>
+        <div class="kpi k5">
+          <div class="kpi-label">Avg. Resolution</div>
+          <div class="kpi-val">31h</div>
+          <div class="kpi-sub">Hours</div>
+          <div class="kpi-trend up">↑ Faster</div>
+        </div>
+      </div>
+      <div class="dash-charts">
+        <div class="chart-card">
+          <div class="chart-title">📊 Monthly Complaint Trends (2025)</div>
+          <div class="bar-chart" id="barChart"></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">🍩 Category Breakdown</div>
+          <div class="donut-wrap">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="50" r="40" fill="transparent" stroke="#2563eb" stroke-width="18" stroke-dasharray="100 151" stroke-dashoffset="-22" transform="rotate(-90 50 50)"/>
+              <circle cx="50" cy="50" r="40" fill="transparent" stroke="#10b981" stroke-width="18" stroke-dasharray="62 151" stroke-dashoffset="-122" transform="rotate(-90 50 50)"/>
+              <circle cx="50" cy="50" r="40" fill="transparent" stroke="#f59e0b" stroke-width="18" stroke-dasharray="40 151" stroke-dashoffset="-184" transform="rotate(-90 50 50)"/>
+              <circle cx="50" cy="50" r="40" fill="transparent" stroke="#0ea5e9" stroke-width="18" stroke-dasharray="25 151" stroke-dashoffset="-224" transform="rotate(-90 50 50)"/>
+              <text x="50" y="55" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">4,821</text>
+            </svg>
+            <div class="donut-legend">
+              <div class="dl-item"><div class="dl-dot" style="background:#2563eb"></div>Infrastructure (40%)</div>
+              <div class="dl-item"><div class="dl-dot" style="background:#10b981"></div>Sanitation (25%)</div>
+              <div class="dl-item"><div class="dl-dot" style="background:#f59e0b"></div>Health (16%)</div>
+              <div class="dl-item"><div class="dl-dot" style="background:#0ea5e9"></div>Other (10%)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPLAINT FORM & TRACKER -->
+<section id="complaintform">
+  <div class="section-inner">
+    <div class="reveal title-center">
+      <div class="section-tag">Citizen Portal</div>
+      <h2 class="section-title">File a Complaint or Track Status</h2>
+    </div>
+    <div class="form-layout">
+      <div class="form-card reveal reveal-delay-1">
+        <div class="form-card-header">
+          <h3>📋 Submit a New Complaint</h3>
+          <p>Fill in the details below and our system will auto-route it to the right department.</p>
+        </div>
+        <div class="form-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" placeholder="e.g. Ramesh Patil" id="f-name">
+            </div>
+            <div class="form-group">
+              <label>Mobile Number *</label>
+              <input type="tel" placeholder="+91 9XXXXXXXXX" id="f-phone">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="email@example.com" id="f-email">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Complaint Category *</label>
+              <select id="f-category">
+                <option value="">Select category…</option>
+                <option>🏗️ Infrastructure / Roads</option>
+                <option>🚰 Water Supply</option>
+                <option>🗑️ Sanitation / Waste</option>
+                <option>💡 Street Lighting</option>
+                <option>🏥 Public Health</option>
+                <option>🌿 Environment</option>
+                <option>📋 Other Civic Issue</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Ward / Area *</label>
+              <select id="f-ward">
+                <option value="">Select ward…</option>
+                <option>Ward 1 – Mira Road East</option>
+                <option>Ward 2 – Mira Road West</option>
+                <option>Ward 3 – Bhayandar East</option>
+                <option>Ward 4 – Bhayandar West</option>
+                <option>Ward 5 – Kashimira</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Address / Location</label>
+            <input type="text" placeholder="Near landmark, street name…" id="f-address">
+          </div>
+          <div class="form-group">
+            <label>Complaint Description *</label>
+            <textarea placeholder="Describe the issue in detail…" id="f-desc"></textarea>
+          </div>
+          <button class="submit-btn" onclick="submitComplaint()">Submit Complaint →</button>
+          <div id="form-success" style="display:none;margin-top:1rem;padding:.85rem 1rem;background:rgba(16,185,129,.1);border:1px solid var(--accent);border-radius:10px;color:var(--accent);font-size:.875rem;font-weight:600">
+            ✅ Complaint submitted! Your ID: <span id="complaint-id" style="font-family:var(--mono)"></span>
+          </div>
+        </div>
+      </div>
+      <div class="tracker-card reveal reveal-delay-2">
+        <div class="tracker-header">
+          <h3>🔍 Track Your Complaint</h3>
+          <p>Enter your complaint ID to see real-time status updates.</p>
+        </div>
+        <div class="tracker-body">
+          <div class="search-input-wrap">
+            <span class="search-icon">🔎</span>
+            <input type="text" placeholder="Enter Complaint ID (e.g. MC-2025-1042)" id="trackId">
+          </div>
+          <button class="track-btn" onclick="trackComplaint()">Track Status →</button>
+          <div class="tracker-result" id="trackerResult">
+            <div class="complaint-detail">
+              <div class="cd-row"><span>Complaint ID</span><span id="r-id" style="font-family:var(--mono);color:var(--primary)"></span></div>
+              <div class="cd-row"><span>Category</span><span id="r-cat"></span></div>
+              <div class="cd-row"><span>Ward</span><span id="r-ward"></span></div>
+              <div class="cd-row"><span>Filed On</span><span id="r-date"></span></div>
+              <div class="cd-row"><span>Current Status</span><span id="r-status" style="color:var(--accent);font-weight:700"></span></div>
+            </div>
+            <div class="status-steps" id="r-steps"></div>
+          </div>
+          <div style="margin-top:2rem;padding:1.25rem;background:var(--surface2);border-radius:12px;border:1px dashed var(--border)">
+            <p style="font-size:.82rem;font-weight:700;color:var(--text2);margin-bottom:.5rem">📌 Demo Complaint IDs to try:</p>
+            <code style="font-size:.78rem;font-family:var(--mono);color:var(--primary);display:block;margin-top:.25rem;cursor:pointer" onclick="document.getElementById('trackId').value=this.innerText">MC-2025-1042</code>
+            <code style="font-size:.78rem;font-family:var(--mono);color:var(--accent);display:block;margin-top:.25rem;cursor:pointer" onclick="document.getElementById('trackId').value=this.innerText">MC-2025-0887</code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBJECTS -->
+<section id="subjects">
+  <div class="section-inner">
+    <div class="reveal title-center">
+      <div class="section-tag">Academic Mapping</div>
+      <h2 class="section-title">Subject Integration</h2>
+      <p class="section-sub">MiraConnect maps to five core IT subjects, demonstrating real-world application of academic concepts.</p>
+    </div>
+    <div class="subjects-grid">
+      <div class="subj-card sc-1 reveal reveal-delay-1">
+        <div class="subj-icon">🎨</div>
+        <h3>HCI</h3>
+        <div class="subj-full">Human-Computer Interaction</div>
+        <p>Accessible UI design, user research, wireframing, usability testing, and WCAG-compliant interface development.</p>
+      </div>
+      <div class="subj-card sc-2 reveal reveal-delay-2">
+        <div class="subj-icon">💻</div>
+        <h3>Programming</h3>
+        <div class="subj-full">Web & Application Development</div>
+        <p>Full-stack development using React, Node.js, REST APIs, and responsive design principles.</p>
+      </div>
+      <div class="subj-card sc-3 reveal reveal-delay-3">
+        <div class="subj-icon">🗄️</div>
+        <h3>DBMS</h3>
+        <div class="subj-full">Database Management Systems</div>
+        <p>Relational schema design, MongoDB document modeling, query optimization, and transaction management.</p>
+      </div>
+      <div class="subj-card sc-4 reveal reveal-delay-4">
+        <div class="subj-icon">⚙️</div>
+        <h3>Software Engineering</h3>
+        <div class="subj-full">Software Engineering Practices</div>
+        <p>SDLC, agile methodology, system design, requirement analysis, and quality assurance processes.</p>
+      </div>
+      <div class="subj-card sc-5 reveal reveal-delay-5">
+        <div class="subj-icon">📊</div>
+        <h3>Data Analytics</h3>
+        <div class="subj-full">Data Analysis & Visualization</div>
+        <p>Complaint trend analysis, heatmaps, BI dashboards, and predictive modeling for civic planning.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCLUSION -->
+<section id="conclusion">
+  <div class="conclusion-inner reveal">
+    <div class="section-tag">Conclusion</div>
+    <h2 class="section-title">Smart Governance Through Technology-Driven Transparency</h2>
+    <p>MiraConnect represents a bold step towards a truly digital Mira-Bhayandar. By unifying citizen grievances, public health monitoring, and municipal analytics into a single platform, we empower both citizens and authorities to build a more responsive, transparent, and accountable city.</p>
+    <div class="conclusion-buttons">
+      <a href="#complaintform" class="btn btn-white">📋 File a Complaint</a>
+      <a href="#dashboard" class="btn btn-ghost-white">📊 View Dashboard</a>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="section-inner">
+    <div class="reveal title-center">
+      <div class="section-tag">Project Team</div>
+      <h2 class="section-title">Presented By</h2>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-card-top">
+        <div class="avatar">👨‍💻</div>
+        <div class="team-name">Shree Krishna Yadav</div>
+        <div class="team-role">Project Developer · Department of Information Technology</div>
+      </div>
+      <div class="team-card-body">
+        <div class="team-info-row"><span class="tir-label">Roll Number</span><span class="tir-val">238</span></div>
+        <div class="team-info-row"><span class="tir-label">Department</span><span class="tir-val">Information Technology</span></div>
+        <div class="team-info-row"><span class="tir-label">Academic Year</span><span class="tir-val">2025 – 2026</span></div>
+        <div class="team-info-row"><span class="tir-label">Institute</span><span class="tir-val">SLRTCE, Mira Road</span></div>
+        <div class="team-info-row"><span class="tir-label">Project Lab</span><span class="tir-val">Idea Lab-2</span></div>
+        <div class="team-divider"></div>
+        <div class="dept-badge">🏛️ Mira-Bhayandar Civic Innovation Initiative</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" class="nav-logo">
+          <div class="nav-logo-icon">🏛️</div>
+          <span class="nav-logo-text">Mira<span>Connect</span></span>
+        </a>
+        <p>An Integrated Digital Civic & Public Health Grievance Platform for Mira-Bhayandar. Academic project under SLRTCE Department of Information Technology.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#dashboard">Dashboard</a></li>
+          <li><a href="#complaintform">File Complaint</a></li>
+          <li><a href="#complaintform">Track Status</a></li>
+          <li><a href="#comparison">Comparison</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Project Info</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#objectives">Objectives</a></li>
+          <li><a href="#techstack">Tech Stack</a></li>
+          <li><a href="#subjects">Subjects</a></li>
+          <li><a href="#team">Team</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025–26 MiraConnect · SLRTCE · Department of Information Technology · Academic Project</p>
+      <div class="footer-tags">
+        <span class="footer-tag">Idea Lab-2</span>
+        <span class="footer-tag">Smart City</span>
+        <span class="footer-tag">Mira-Bhayandar</span>
+        <span class="footer-tag">Civic Innovation</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── DARK MODE ──────────────────────────────────
+const toggle = document.getElementById('toggleTheme');
+let dark = false;
+toggle.addEventListener('click', () => {
+  dark = !dark;
+  document.body.classList.toggle('dark', dark);
+  toggle.textContent = dark ? '☀️' : '🌙';
+});
+
+// ── MOBILE MENU ────────────────────────────────
+const ham = document.getElementById('hamburger');
+const menu = document.getElementById('mobileMenu');
+ham.addEventListener('click', () => menu.classList.toggle('open'));
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+// ── SCROLL REVEAL ──────────────────────────────
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── BAR CHART ──────────────────────────────────
+const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const vals = [310,285,420,380,510,490,560,610,540,480,590,647];
+const max = Math.max(...vals);
+const colors = ['#2563eb','#3b82f6','#1d4ed8','#2563eb','#10b981','#059669','#2563eb','#3b82f6','#1d4ed8','#2563eb','#10b981','#1a4fa0'];
+const bc = document.getElementById('barChart');
+if(bc) {
+  months.forEach((m,i) => {
+    const pct = (vals[i]/max)*100;
+    bc.innerHTML += `<div class="bar-wrap"><div class="bar" data-val="${vals[i]}" style="height:${pct}%;background:${colors[i]};opacity:${0.65+i*.03}" title="${vals[i]}"></div><div class="bar-lbl">${m}</div></div>`;
+  });
+}
+
+// ── COMPLAINT SUBMIT ───────────────────────────
+function submitComplaint() {
+  const name = document.getElementById('f-name').value.trim();
+  const cat = document.getElementById('f-category').value;
+  const desc = document.getElementById('f-desc').value.trim();
+  if(!name || !cat || !desc) { alert('Please fill all required fields (Name, Category, Description).'); return; }
+  const id = 'MC-2025-' + (Math.floor(Math.random()*9000)+1000);
+  document.getElementById('complaint-id').textContent = id;
+  document.getElementById('form-success').style.display = 'block';
+  ['f-name','f-phone','f-email','f-address','f-desc'].forEach(f => document.getElementById(f).value='');
+  document.getElementById('f-category').value='';
+  document.getElementById('f-ward').value='';
+}
+
+// ── TRACKER ───────────────────────────────────
+const mockData = {
+  'MC-2025-1042': { cat:'🗑️ Sanitation / Waste', ward:'Ward 3 – Bhayandar East', date:'14 Apr 2025', status:'In Progress', steps:[
+    {s:'done',title:'Complaint Filed',sub:'14 Apr 2025, 10:32 AM'},
+    {s:'done',title:'Assigned to Officer',sub:'14 Apr 2025, 11:00 AM · Officer: R. Sharma'},
+    {s:'active',title:'Site Inspection Scheduled',sub:'15 Apr 2025 · In Progress'},
+    {s:'pending',title:'Resolution & Closure',sub:'Estimated: 17 Apr 2025'},
+  ]},
+  'MC-2025-0887': { cat:'🏗️ Infrastructure / Roads', ward:'Ward 1 – Mira Road East', date:'5 Mar 2025', status:'Resolved ✅', steps:[
+    {s:'done',title:'Complaint Filed',sub:'5 Mar 2025, 9:15 AM'},
+    {s:'done',title:'Assigned to Officer',sub:'5 Mar 2025, 10:00 AM · Officer: P. Verma'},
+    {s:'done',title:'Site Inspection Done',sub:'6 Mar 2025 · Repair ordered'},
+    {s:'done',title:'Resolved & Closed',sub:'8 Mar 2025 · Road repaired'},
+  ]}
+};
+
+function trackComplaint() {
+  const id = document.getElementById('trackId').value.trim().toUpperCase();
+  const res = document.getElementById('trackerResult');
+  const d = mockData[id];
+  if(!d) { res.classList.remove('show'); alert('Complaint ID not found. Try MC-2025-1042 or MC-2025-0887'); return; }
+  document.getElementById('r-id').textContent = id;
+  document.getElementById('r-cat').textContent = d.cat;
+  document.getElementById('r-ward').textContent = d.ward;
+  document.getElementById('r-date').textContent = d.date;
+  document.getElementById('r-status').textContent = d.status;
+  const stepsEl = document.getElementById('r-steps');
+  stepsEl.innerHTML = d.steps.map((s,i) => `
+    <div class="step">
+      <div class="step-dot ${s.s}">${s.s==='done'?'✓':s.s==='active'?'→':i+1}</div>
+      <div class="step-info"><h4>${s.title}</h4><p>${s.sub}</p></div>
+    </div>`).join('');
+  res.classList.add('show');
+}
+</script>
+</body>
+</html>
